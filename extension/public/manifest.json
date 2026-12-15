@@ -9,6 +9,7 @@
   "background": { "service_worker": "background.js", "type": "module" },
   "permissions": ["sidePanel", "storage", "activeTab", "scripting"],
   "optional_permissions": ["identity"],
+  "host_permissions": ["https://mail.google.com/*"],
   "oauth2": {
     "client_id": "YOUR_CLIENT_ID.apps.googleusercontent.com",
     "scopes": ["https://www.googleapis.com/auth/gmail.metadata"]

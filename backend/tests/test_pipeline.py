@@ -22,6 +22,6 @@ async def test_pipeline_flags_scammy_recruitment_email(monkeypatch):
     keys = {i.key for i in rep.indicators}
     assert {"payment_request", "sensitive_info_request", "auth_fail", "young_domain_30"} <= keys
     assert rep.score["value"] >= 61, rep.score
-    assert rep.modules["reddit"].status == "not_configured"
+    assert "reddit" not in rep.modules
     assert rep.summary["generated_by"] == "rules"
     assert "not a legal determination" in rep.disclaimer

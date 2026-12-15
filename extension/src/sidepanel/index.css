@@ -2,6 +2,69 @@
 @tailwind components;
 @tailwind utilities;
 
-body { @apply bg-paper text-ink font-sans text-[13px] leading-snug m-0; min-width: 340px; }
-button:focus-visible, a:focus-visible, input:focus-visible { @apply outline outline-2 outline-offset-2 outline-signal; }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+:root {
+  color-scheme: light dark;
+  --paper: 241 244 249;
+  --paper-card: 255 255 255;
+  --paper-subtle: 248 250 252;
+  --paper-line: 214 222 235;
+  --ink: 15 23 42;
+  --ink-soft: 51 65 85;
+  --ink-faint: 90 104 126;
+  --signal: 29 95 209;
+  --band-low: 16 135 93;
+  --band-mod: 184 122 14;
+  --band-elev: 210 92 18;
+  --band-high: 194 49 49;
+  --band-crit: 134 25 104;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: 11 17 30;
+    --paper-card: 18 26 43;
+    --paper-subtle: 25 35 56;
+    --paper-line: 40 54 82;
+    --ink: 241 245 249;
+    --ink-soft: 186 198 218;
+    --ink-faint: 143 158 184;
+    --signal: 77 142 255;
+    --band-low: 52 211 153;
+    --band-mod: 251 191 36;
+    --band-elev: 251 146 60;
+    --band-high: 248 113 113;
+    --band-crit: 232 121 249;
+  }
+}
+
+body {
+  @apply bg-paper text-ink font-sans text-[13px] leading-relaxed m-0 antialiased;
+  min-width: 320px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid rgb(var(--signal));
+  outline-offset: 2px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

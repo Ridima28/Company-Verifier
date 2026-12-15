@@ -1,4 +1,4 @@
-# Company Verifier — AI Company Verification & Email Fraud Intelligence (MVP)
+# Company Verifier - AI Company Verification & Email Fraud Intelligence (MVP)
 
 Chrome Extension (Manifest V3, React + TS + Tailwind) + FastAPI backend. Select a Gmail message, investigate the
 company/sender, get an evidence-based 0–100 risk assessment with clickable citations and a PDF report.
@@ -16,7 +16,7 @@ FastAPI backend ── in-memory job (email never written to disk, TTL 1h) ─�
   2. Official-domain resolution (search, independent of the email's own claims)                         │
   3. email_checks (offline rules: lookalike domains, SPF/DKIM/DMARC, payment/PII requests, links, files)│
   4. in parallel: domain_intel (RDAP, DNS, crt.sh, safe probe) · threat_intel (Safe Browsing, VirusTotal,│
-     urlscan) · registry (Companies House, OpenCorporates, SEC; India MCA = stub) · reddit · reputation │
+     urlscan) · registry (Companies House, OpenCorporates, SEC; India MCA = stub) · reputation          │
      · recruitment (careers page, recruiter profile)                                                    │
   5. profile (registry = verified; cited web snippets = claimed; else "unavailable" — never invented)   │
   6. risk engine: weight × evidence-confidence → score, category, confidence (LLM never sets the score) │
@@ -58,7 +58,6 @@ Then use "Include SPF/DKIM/DMARC results" on the review screen (requests the opt
 | Serper (recommended) | `SERPER_API_KEY` | 2,500 free queries at signup, no card | web search (Google results; best for `site:` / quoted queries) | serper.dev |
 | Tavily (alternative) | `TAVILY_API_KEY` | 1,000 free credits/month, no card | same | tavily.com |
 | Brave (optional) | `BRAVE_API_KEY` | $5/month credit, **card required** | same | brave.com/search/api |
-| Reddit Data API | `REDDIT_CLIENT_ID/SECRET` | free (approval + terms apply) | Reddit module | reddit.com/prefs/apps |
 | Google Safe Browsing | `GOOGLE_SAFE_BROWSING_KEY` | free (non-commercial) | phishing/malware listing | Google Cloud Console |
 | VirusTotal | `VIRUSTOTAL_API_KEY` | free tier (4 req/min) / paid | domain reputation | virustotal.com |
 | urlscan.io | `URLSCAN_API_KEY` | optional (works keyless, limited) | prior scans | urlscan.io |
@@ -71,17 +70,16 @@ Then use "Include SPF/DKIM/DMARC results" on the review screen (requests the opt
 ## What is and isn't implemented (honest status)
 
 * **Implemented & tested offline:** extraction, redaction, heuristics, auth parsing, scoring, pipeline orchestration, PDF, API auth. Extension type-checks and builds.
-* **Implemented, needs your keys & live testing:** Brave, Reddit, Safe Browsing, VirusTotal, urlscan, Companies House, OpenCorporates, SEC, Anthropic. Not exercised against live services in this build; response parsing follows each provider's documented schema — expect to tweak.
+* **Implemented, needs your keys & live testing:** Brave, Safe Browsing, VirusTotal, urlscan, Companies House, OpenCorporates, SEC, Anthropic. Not exercised against live services in this build; response parsing follows each provider's documented schema — expect to tweak.
 * **Not implemented:** India MCA (no public API — `IndiaMCA` is a stub to wire to a licensed provider such as Surepass/Signzy/Tofler), ASIC / Corporations Canada / ACRA / EU registers, US state registries, Outlook adapter, Glassdoor/Indeed/Trustpilot/BBB APIs (reputation uses search snippets only; those sites forbid scraping), company logo, employee-growth trends, LinkedIn data (only public search snippets).
 * **Gmail selectors** (`h2.hP`, `.adn`, `.a3s`, `span.gD`) are undocumented DOM and can change; they live in one function in `background.ts`. For Outlook add another extractor and dispatch on hostname.
-* Reddit's Data API terms restrict use; confirm your use case is permitted before shipping.
 
 ## Scoring
 
 `score = 10 + Σ risk points − min(35, Σ credibility points)`, clamped 0–100. Points = weight × multiplier
 (verified 1.0, strong 0.85, community 0.5, weak 0.4, missing 0). Each rule counts once. Override weights with `WEIGHTS_FILE` (JSON `{"payment_request": 40}`).
 Confidence = completeness 40% + evidence quality 30% + source independence 20% + recency 10%.
-Registry-not-found, no Reddit posts, missing headers etc. never raise the score.
+Registry-not-found, missing search results, missing headers etc. never raise the score.
 
 ## Security & privacy
 

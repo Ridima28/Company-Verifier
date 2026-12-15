@@ -46,7 +46,6 @@ def providers(s: Settings = Depends(get_settings)):
         P("Tavily Search", bool(s.tavily_api_key), "Company name, recruiter name, job title, sender domain"),
         P("Brave Search API", bool(s.brave_api_key), "Company name, recruiter name, job title, sender domain"),
         P("GLEIF (LEI registry)", True, "Company name"),
-        P("Reddit API", bool(s.reddit_client_id), "Company name, recruiter name, sender address/domain, short distinctive phrases"),
         P("Google Safe Browsing", bool(s.google_safe_browsing_key), "Sender/company/link domains (no paths or parameters)"),
         P("VirusTotal", bool(s.virustotal_api_key), "Sender and company domains"),
         P("urlscan.io", True, "Sender and company domains"),

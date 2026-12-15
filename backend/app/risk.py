@@ -15,14 +15,13 @@ DEFAULT_WEIGHTS: dict[str, float] = {
     "offchannel_contact": 8, "no_interview_offer": 8, "unrealistic_pay": 10, "suspicious_links": 10,
     "risky_attachment": 14, "young_domain_30": 18, "young_domain_180": 8, "no_mx": 6, "site_unreachable": 5,
     "tls_problem": 5, "registry_not_found": 8, "registry_inactive": 18, "threat_safebrowsing": 35,
-    "threat_vt_high": 28, "threat_vt_low": 8, "threat_urlscan": 20, "reddit_domain_match": 35,
-    "reddit_reports_multiple": 40, "reddit_report_single": 22, "reputation_fraud_reports": 22, "llm_flag": 8,
+    "threat_vt_high": 28, "threat_vt_low": 8, "threat_urlscan": 20, "reputation_fraud_reports": 22, "llm_flag": 8,
     # positive (negative points)
     "registry_verified": -14, "sender_domain_matches": -10, "auth_pass": -4, "established_domain": -8,
     "job_posting_found": -10, "recruiter_profile_found": -6, "official_presence": -5, "clean_threat_intel": -3,
 }
 CONF_MULT = {"verified": 1.0, "strong": 0.85, "weak": 0.4, "community": 0.5, "missing": 0.0}
-CORE_MODULES = ["email_checks", "domain_intel", "threat_intel", "registry", "reddit", "reputation", "recruitment"]
+CORE_MODULES = ["email_checks", "domain_intel", "threat_intel", "registry", "reputation", "recruitment"]
 CATEGORIES = [(20, "Low Risk"), (40, "Moderate Risk"), (60, "Elevated Risk"), (80, "High Risk"), (100, "Critical Risk")]
 CATEGORY_TEXT = {
     "Low Risk": "No significant warning indicators identified.",

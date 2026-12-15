@@ -1,7 +1,6 @@
 import re
 from urllib.parse import urlparse
 
-from ..providers.reddit import SCAM_WORDS
 from ..util import registrable
 from .base import ind, result
 

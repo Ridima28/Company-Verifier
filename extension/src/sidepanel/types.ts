@@ -20,4 +20,5 @@ export interface ExtractedEmail {
   sender_name: string; sender_email: string; recipient_email: string; subject: string; date: string; body: string;
   links: string[]; attachments: { name: string; mime: string; size?: number }[]; auth_headers: Record<string, string>;
 }
+export type { ExtractDiagnostics, ExtractGmailResult, ReadEmailErrorCode } from "../gmailExtractor";
 export interface Config { backendUrl: string; token: string }

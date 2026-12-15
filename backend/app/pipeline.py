@@ -9,7 +9,7 @@ from . import risk
 from .config import Settings
 from .ctx import Ctx, SourceBook
 from .models import EmailIn, Entities, ModuleResult, Report
-from .modules import domain_intel, email_checks, official, profile, recruitment, reddit, registry, reputation, threat_intel
+from .modules import domain_intel, email_checks, official, profile, recruitment, registry, reputation, threat_intel
 from .providers.search import get_search
 from .util import email_domain, now_iso, registrable
 
@@ -56,7 +56,6 @@ async def run_investigation(rep: Report, email: EmailIn, settings: Settings) -> 
                 _safe(rep, ctx, "domain_intel", domain_intel.run(ctx)),
                 _safe(rep, ctx, "threat_intel", threat_intel.run(ctx)),
                 _safe(rep, ctx, "registry", registry.run(ctx)),
-                _safe(rep, ctx, "reddit", reddit.run(ctx)),
                 _safe(rep, ctx, "reputation", reputation.run(ctx)),
                 _safe(rep, ctx, "recruitment", recruitment.run(ctx)),
             )

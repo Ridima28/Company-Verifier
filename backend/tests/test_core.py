@@ -4,7 +4,6 @@ from app.models import Indicator
 from app.redaction import redact
 from app.risk import DEFAULT_WEIGHTS, classify, score_indicators
 from app.providers.registry import name_score
-from app.providers.reddit import classify as reddit_classify
 
 
 def test_lookalike_kinds():
@@ -71,13 +70,6 @@ def test_categories():
 
 def test_registry_name_score():
     assert name_score("Acme Technologies Pvt Ltd", "ACME LIMITED") > 0.85
-
-
-def test_reddit_classify_marks_speculation_vs_evidence():
-    raw = {"id": "1", "title": "Is Acme Corp recruiter a scam?", "selftext": "I paid $200 and filed a police report", "subreddit": "Scams", "created_utc": 1700000000, "permalink": "/r/Scams/x", "num_comments": 3, "score": 5}
-    p = reddit_classify(raw, ["Acme Corp"])
-    assert p and p.scam_language and p.evidence == "credible_evidence"
-    assert reddit_classify(raw, ["Other Inc"]) is None
 
 
 async def test_gemini_adapter_parses_json_and_skips_thoughts():

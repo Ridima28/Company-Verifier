@@ -57,11 +57,8 @@ def build_pdf(r: Report) -> bytes:
 
     section("6. Email authenticity analysis", {"Email authenticity", "Recruitment red flags", "Links", "Attachments", "AI observations"})
     section("7. Website, domain &amp; threat intelligence", {"Domain", "Threat intelligence"})
-    P("8. Reddit discussions (user-generated, unverified)", H2)
-    posts = (r.modules.get("reddit").data.get("posts") if r.modules.get("reddit") else None) or []
-    table([["Title", "Subreddit", "Date", "Evidence", "Summary"]] + [[p["title"], "r/" + p["subreddit"], p["created"], p["evidence"], p["summary"]] for p in posts], [48 * mm, 22 * mm, 18 * mm, 22 * mm, 58 * mm]) if posts else P("No matching posts found (or Reddit not searched). Absence of posts does not prove legitimacy.", small)
-    section("9. Other online reputation findings", {"Online reputation", "HR verification", "Registration"})
-    P("10–13. Fraud risk score, indicators &amp; confidence", H2)
+    section("8. Online reputation findings", {"Online reputation", "HR verification", "Registration"})
+    P("9–12. Fraud risk score, indicators &amp; confidence", H2)
     P(f"Score model: {_esc(sc.get('model'))}. Base {sc.get('base')}; positives capped at {sc.get('positive_cap')}. Confidence factors: {_esc(sc.get('confidence', {}).get('factors'))}.")
     P("<b>Positive indicators</b>")
     for i in r.indicators:
@@ -75,9 +72,9 @@ def build_pdf(r: Report) -> bytes:
     for i in r.indicators:
         if i.confidence == "missing":
             P(f"• {_esc(i.title)}", small)
-    P("14. Sources and citations", H2)
+    P("13. Sources and citations", H2)
     table([["ID", "Source", "URL", "Published", "Accessed", "Reliability"]] + [[s.id, s.name, s.url or "(user-provided email)", s.published or "—", s.accessed[:10], s.reliability] for s in r.sources], [10 * mm, 38 * mm, 66 * mm, 18 * mm, 18 * mm, 20 * mm])
-    P("15. Recommended precautions", H2)
+    P("14. Recommended precautions", H2)
     for t in r.summary.get("precautions", []):
         P("• " + _esc(t))
     P("Disclaimer", H2)
