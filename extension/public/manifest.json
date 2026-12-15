@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Company Verifier — Email Fraud Intelligence",
+  "version": "0.1.0",
+  "description": "Investigate the company and sender behind an email you select. Evidence-based risk report with sources.",
+  "minimum_chrome_version": "114",
+  "action": { "default_title": "Investigate this email" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["sidePanel", "storage", "activeTab", "scripting"],
+  "optional_permissions": ["identity"],
+  "oauth2": {
+    "client_id": "YOUR_CLIENT_ID.apps.googleusercontent.com",
+    "scopes": ["https://www.googleapis.com/auth/gmail.metadata"]
+  },
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'self'" }
+}
