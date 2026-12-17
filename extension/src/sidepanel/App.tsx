@@ -23,7 +23,7 @@ const TABS = ["Overview", "Risk", "Company", "Email", "HR", "Reputation", "Sourc
 const LABEL: Record<string, string> = {
   extraction: "Extract entities",
   official_domain: "Resolve official domain",
-  email_checks: "Email authenticity",
+  email_checks: "Sender & content checks",
   domain_intel: "Domain intelligence",
   threat_intel: "Threat intelligence",
   registry: "Company registries",
@@ -95,7 +95,6 @@ function DiagnosticsBox({ d }: { d: ExtractDiagnostics }) {
 export default function App() {
   const [phase, setPhase] = useState<Phase>("start");
   const [email, setEmail] = useState<ExtractedEmail | null>(null);
-  const [msgId, setMsgId] = useState<string | null>(null);
   const [report, setReport] = useState<Report | null>(null);
   const [tab, setTab] = useState<(typeof TABS)[number]>("Overview");
   const [err, setErr] = useState<string | null>(null);
@@ -153,20 +152,10 @@ export default function App() {
         throw new Error(r?.error ?? "Could not read email");
       }
       setEmail(r.email);
-      setMsgId(r.messageId ?? null);
       setPhase("extracted");
     });
 
-  const enableHeaders = () =>
-    run(async () => {
-      if (!msgId || !email) throw new Error("No message id found for this email.");
-      if (!(await chrome.permissions.request({ permissions: ["identity"] }))) {
-        throw new Error("Permission declined.");
-      }
-      const r = await api.authHeaders(msgId);
-      if (!r.ok) throw new Error(r.error);
-      setEmail({ ...email, auth_headers: r.headers ?? {} });
-    });
+
 
   const investigate = () =>
     run(async () => {
@@ -462,14 +451,7 @@ export default function App() {
                   <b>Attachments:</b> <span className="tabular-nums">{email.attachments.length}</span>
                 </span>
               </div>
-              <div className="text-[11.5px]">
-                <b className="text-ink-faint">Auth headers:</b>{" "}
-                {Object.keys(email.auth_headers).length ? (
-                  <Pill tone="green">included</Pill>
-                ) : (
-                  <Pill tone="missing">not included</Pill>
-                )}
-              </div>
+
             </dl>
 
             <pre className="max-h-32 overflow-auto bg-paper-subtle border border-paper-line rounded-lg p-2.5 whitespace-pre-wrap [overflow-wrap:anywhere] font-mono text-[11px] text-ink-soft mb-3">
@@ -481,15 +463,7 @@ export default function App() {
               Sent to your configured backend (your recipient address is stripped). Held in backend memory only during this session.
             </p>
 
-            {!Object.keys(email.auth_headers).length && msgId && (
-              <button
-                onClick={enableHeaders}
-                disabled={busy}
-                className="w-full mb-2 rounded-lg border border-signal text-signal py-1.5 px-3 text-[12px] font-medium hover:bg-signal/10 disabled:opacity-60"
-              >
-                Include SPF/DKIM/DMARC results (optional Gmail access)
-              </button>
-            )}
+          
 
             <button
               disabled={busy}

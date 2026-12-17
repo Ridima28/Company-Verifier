@@ -309,7 +309,7 @@ export function RiskPanel({ r }: { r: Report }) {
           <EmptyState kind="empty" title="Confidence unavailable" detail="Confidence breakdown was not returned for this report." />
         )}
         <p className="text-[11px] text-ink-faint mt-2.5 pt-2 border-t border-paper-line/70">
-          Score = base {r.score.base ?? 10} + risk points − credibility points (capped at {r.score.positive_cap ?? -35}). Missing data scores 0.
+          Points = rule weight × evidence confidence. Extra independent red flags add a stacking bonus. Credibility signals (e.g. a registry record) show a company exists, not that this email is genuine, so they offset at most half of the score and never the worst single finding. Missing data scores 0.
         </p>
       </Card>
 
@@ -472,16 +472,6 @@ export function CompanyPanel({ r }: { r: Report }) {
 export function EmailPanel({ r }: { r: Report }) {
   const m = r.modules.email_checks;
   const d = m?.data ?? {};
-  const auth = d.auth ?? {};
-  const chip = (k: string) => {
-    const valStr = auth[k];
-    const tone = valStr === "pass" ? "green" : valStr ? "red" : "missing";
-    return (
-      <Pill tone={tone}>
-        {k.toUpperCase()}: {valStr ?? "not checked"}
-      </Pill>
-    );
-  };
   const links = d.links ?? [];
 
   return (
@@ -512,27 +502,6 @@ export function EmailPanel({ r }: { r: Report }) {
           />
           {d.lookalike && <KV k="Lookalike" v={<Pill tone="red">{d.lookalike.kind.replace(/_/g, " ")}</Pill>} />}
         </dl>
-      </Card>
-
-      <Card title="Email Authentication">
-        <div className="flex gap-1.5 flex-wrap">
-          {chip("spf")}
-          {chip("dkim")}
-          {chip("dmarc")}
-        </div>
-        {!auth.available && (
-          <Notice tone="slate">
-            <span className="block mt-0.5">
-              Authentication headers were not included. Enable optional Gmail header access on the review screen to check SPF/DKIM/DMARC.
-            </span>
-          </Notice>
-        )}
-        {auth.reply_to_mismatch && (
-          <p className="mt-2 text-[12px] font-medium text-band-high flex items-center gap-1.5">
-            <AlertTriangle size={13} className="shrink-0" />
-            Reply-To domain differs from sender: {auth.reply_to_domain}
-          </p>
-        )}
       </Card>
 
       <Card title="Suspicious wording">

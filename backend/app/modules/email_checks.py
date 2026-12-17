@@ -1,5 +1,4 @@
 from .. import heuristics as H
-from ..email_auth import parse_auth
 from ..util import email_domain, registrable
 from .base import ind, result
 
@@ -32,22 +31,6 @@ async def run(ctx, llm_flags=None):
             inds.append(ind("sender_domain_mismatch", "Email authenticity", "Sender domain differs from the company's official domain", confidence="weak",
                             detail=f"{sd} vs {ctx.official_domain}. Could be a subsidiary, an ATS/recruiting vendor, or a wrong website match.",
                             why="Verify the sender is genuinely authorised to recruit for the company.", sources=[src]))
-
-    # authentication headers
-    auth = parse_auth(e.auth_headers)
-    data["auth"] = auth
-    if not auth["available"]:
-        inds.append(ind("auth_unavailable", "Email authenticity", "SPF/DKIM/DMARC results not available", "info", "missing",
-                        "Enable the optional Gmail header access in the extension to include these checks.", "Missing data is not treated as evidence of fraud."))
-    elif auth["failed"]:
-        inds.append(ind("auth_fail", "Email authenticity", "Email authentication failed: " + ", ".join(f"{m.upper()}={auth[m]}" for m in auth["failed"]), confidence="verified",
-                        why="Failed SPF/DKIM/DMARC means the message may not truly come from the claimed domain.", sources=[src]))
-    elif auth["all_pass"]:
-        inds.append(ind("auth_pass", "Email authenticity", "SPF, DKIM and DMARC all passed", "positive", "verified",
-                        why="Shows the domain was not spoofed in transit; scammers can pass these checks with domains they own.", sources=[src]))
-    if auth["reply_to_mismatch"]:
-        inds.append(ind("reply_to_mismatch", "Email authenticity", f"Reply-To goes to a different domain ({auth['reply_to_domain']})", confidence="strong",
-                        why="Replies are silently redirected away from the visible sender.", sources=[src]))
 
     # content heuristics
     text = f"{e.subject}\n{e.body}"
